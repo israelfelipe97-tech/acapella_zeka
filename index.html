@@ -5,47 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Acapella Grid</title>
 <style>
-:root{color-scheme:dark;--bg:#0f1117;--sf:#1a1d27;--sf2:#252938;--tx:#f2f3f7;--mu:#8b90a3;--ac:#ff4d6d;--ac2:#7c5cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#0f1117;--sf:#1a1d27;--sf2:#252938;--tx:#f2f3f7;--mu:#8b90a3;--ac:#ff4d6d;--ac2:#7c5cff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%;padding:12px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
 h1{font-size:18px;margin:0 0 4px}
 .tip{color:var(--mu);font-size:12px;margin:0 0 10px}
 .bars{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .grp{display:flex;gap:6px;align-items:center;background:var(--sf);padding:6px 8px;border-radius:12px}
 .grp small{color:var(--mu);font-size:11px;margin-right:2px}
+.grp input[type=range]{width:90px;accent-color:var(--ac2)}
+.grp select{background:var(--sf2);color:var(--tx);border:0;border-radius:6px;padding:4px;max-width:150px}
 .lb{width:34px;height:34px;border-radius:8px;border:2px solid transparent;background:var(--sf2);padding:4px;cursor:pointer;display:grid;gap:2px}
 .lb i{background:var(--mu);border-radius:1px}
-.lb.on{border-color:var(--ac2)}
-.lb.on i{background:var(--tx)}
+.lb.on{border-color:var(--ac2)}.lb.on i{background:var(--tx)}
 .rb{background:var(--sf2);color:var(--tx);border:2px solid transparent;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer}
 .rb.on{border-color:var(--ac2)}
 .act{border:0;border-radius:12px;padding:10px 16px;font-weight:600;color:#fff;background:var(--ac2);cursor:pointer;font-size:14px}
 .act.ex{background:var(--ac)}
-#grid{display:grid;gap:4px;margin:0 auto;background:#000;border-radius:10px;overflow:hidden;width:min(100%,calc((100vh - 190px)*var(--ar)))}
+#grid{display:grid;gap:4px;margin:0 auto;background:#000;border-radius:10px;overflow:hidden;width:min(100%,calc((100vh - 220px)*var(--ar)))}
 .cell{position:relative;background:var(--sf);overflow:hidden;min-height:0}
 .cell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-.cell .num{position:absolute;top:6px;left:6px;background:#0009;border-radius:6px;font-size:11px;padding:2px 7px}
+.num{position:absolute;top:6px;left:6px;background:#0009;border-radius:6px;font-size:11px;padding:2px 7px}
 .rec{position:absolute;top:6px;right:6px;background:var(--ac);border-radius:6px;font-size:11px;padding:2px 7px;display:none;font-weight:700}
 .cd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:clamp(32px,10vw,80px);font-weight:800;background:#0006}
 .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(40px,22%,64px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:var(--ac);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.cell.has .big{display:none}
-.cell.has.isrec .big{display:flex}
-.cell.isrec .big{background:#fff;color:var(--ac)}
-.cell.isrec .rec{display:block}
-.bar{position:absolute;left:0;right:0;bottom:0;display:none;gap:4px;align-items:center;padding:5px;background:linear-gradient(transparent,#000c)}
+.cell.has .big{display:none}.cell.has.isrec .big{display:flex}
+.cell.isrec .big{background:#fff;color:var(--ac)}.cell.isrec .rec{display:block}
+.bar{position:absolute;left:0;right:0;bottom:0;display:none;flex-wrap:wrap;gap:4px;align-items:center;padding:5px;background:linear-gradient(transparent,#000d)}
 .cell.has:not(.isrec) .bar{display:flex}
-.bar button{background:#ffffff26;border:0;border-radius:6px;color:#fff;width:28px;height:28px;cursor:pointer;flex:none;font-size:13px}
-.bar input{flex:1;min-width:30px;accent-color:var(--ac2)}
-.bar .ic{font-size:12px}
+.bar button{background:#ffffff30;border:0;border-radius:6px;color:#fff;width:28px;height:28px;cursor:pointer;font-size:13px}
+.bar input{flex:1 1 100%;accent-color:var(--ac2);margin:0}
 #toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--sf2);padding:10px 16px;border-radius:10px;font-size:13px;display:none;max-width:90%;z-index:9}
 </style>
 </head>
 <body>
 <h1>🎤 Acapella Grid</h1>
-<p class="tip">🎧 Use fones de ouvido ao gravar: os vídeos anteriores tocam enquanto você grava a próxima parte.</p>
+<p class="tip">🎧 Use fones de ouvido. Para melhor qualidade, prefira fones com fio: fones Bluetooth derrubam a qualidade do microfone.</p>
 <div class="bars">
   <div class="grp"><small>Grade</small><span id="lays" style="display:flex;gap:6px"></span></div>
   <div class="grp"><small>Formato</small><span id="rats" style="display:flex;gap:6px"></span></div>
+  <div class="grp" title="Compensa o atraso entre ouvir e gravar. Aumente se as vozes novas ficarem atrasadas."><small>Sincronia</small><input type="range" id="lat" min="0" max="400" step="10" value="100"><small id="lv">100 ms</small></div>
+  <div class="grp" id="micg" style="display:none"><small>Mic</small><select id="mic"><option value="">Padrão</option></select></div>
   <button class="act" id="play">▶ Reproduzir tudo</button>
   <button class="act ex" id="exp">⬇ Exportar</button>
 </div>
@@ -54,65 +54,96 @@ h1{font-size:18px;margin:0 0 4px}
 <script>
 const LAYOUTS=[[1,1,1],[2,2,1],[2,1,2],[3,3,1],[4,2,2],[6,3,2],[9,3,3]];
 const RATIOS=[['16:9',1280,720],['9:16',720,1280],['1:1',1080,1080]];
-let lay=LAYOUTS[4],rat=RATIOS[0],ac,exDest,stream,recIdx=-1,mr,busy=false,playing=false,chunks=[];
+let lay=LAYOUTS[4],rat=RATIOS[0],ac,exDest,master,stream,recIdx=-1,mr,busy=false,playing=false,tok=0,chunks=[],lat=100;
 const $=s=>document.querySelector(s),grid=$('#grid'),cells=[];
-function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',3500)}
-function initAudio(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();exDest=ac.createMediaStreamDestination()}
-function route(i){initAudio();const c=cells[i];if(!c.g){const s=ac.createMediaElementSource(c.v);c.g=ac.createGain();s.connect(c.g);c.g.connect(ac.destination);c.g.connect(exDest)}c.g.gain.value=c.vol}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',4500)}
+function setG(c){if(c.g)c.g.gain.value=c.vol*c.norm}
+function initAudio(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+  exDest=ac.createMediaStreamDestination();master=ac.createGain();const k=ac.createDynamicsCompressor();
+  master.connect(k);k.connect(ac.destination);k.connect(exDest);
+  cells.forEach(c=>{c.g=ac.createGain();c.g.connect(master);setG(c)})}
 
 for(let i=0;i<9;i++){
   const el=document.createElement('div');el.className='cell';
-  el.innerHTML=`<video playsinline></video><div class="num">${i+1}</div><div class="rec">● REC</div><div class="cd"></div><button class="big" title="Gravar">●</button><div class="bar"><button class="re" title="Substituir gravação">⟳</button><button class="del" title="Excluir">🗑</button><span class="ic">🔊</span><input type="range" min="0" max="150" value="100" title="Volume"></div>`;
-  const c={el,v:el.querySelector('video'),url:null,has:false,vol:1,g:null};cells.push(c);
+  el.innerHTML=`<video playsinline muted></video><div class="num">${i+1}</div><div class="rec">● REC</div><div class="cd"></div><button class="big" title="Gravar">●</button><div class="bar"><button class="solo" title="Ouvir só esta parte">▶</button><button class="re" title="Substituir gravação">⟳</button><button class="del" title="Excluir">🗑</button><input type="range" min="0" max="150" value="100" title="Volume desta parte"></div>`;
+  const c={el,v:el.querySelector('video'),url:null,has:false,vol:1,norm:1,buf:null,src:null,over:false,g:null};cells.push(c);
+  c.v.muted=true;
   el.querySelector('.big').onclick=()=>recIdx===i?stopRec():startRec(i);
   el.querySelector('.re').onclick=()=>startRec(i);
   el.querySelector('.del').onclick=()=>del(i);
-  el.querySelector('input').oninput=e=>{c.vol=e.target.value/100;if(c.g)c.g.gain.value=c.vol;el.querySelector('.ic').textContent=c.vol==0?'🔇':'🔊'};
+  el.querySelector('.solo').onclick=async()=>{
+    if(recIdx>=0||busy||!c.buf)return;
+    if(playing===i){stopAll();return}
+    stopAll();initAudio();await ac.resume();playing=i;ui();
+    startClips([c]).then(ok=>ok&&stopAll())};
+  el.querySelector('input').oninput=e=>{c.vol=e.target.value/100;setG(c)};
 }
-function del(i){const c=cells[i];stopAll();if(c.url)URL.revokeObjectURL(c.url);c.url=null;c.has=false;c.v.removeAttribute('src');c.v.load();c.el.classList.remove('has')}
+function ui(){$('#play').textContent=playing==='all'?'■ Parar':'▶ Reproduzir tudo';cells.forEach((c,k)=>c.el.querySelector('.solo').textContent=playing===k?'■':'▶')}
 function visible(){return cells.slice(0,lay[0])}
-function stopAll(){playing=false;$('#play').textContent='▶ Reproduzir tudo';cells.forEach(c=>{if(c.has&&!c.v.srcObject){c.v.pause();c.v.currentTime=0}})}
-function playOthers(skip){const p=[];visible().forEach((c,k)=>{if(k!==skip&&c.has){c.v.currentTime=0;p.push(c.v.play().catch(()=>{}))}});return p}
+function stopAll(){tok++;playing=false;cells.forEach(c=>{if(c.src){try{c.src.stop()}catch(e){}c.src=null}if(c.has&&!c.v.srcObject){c.v.pause();try{c.v.currentTime=0}catch(e){}}});ui()}
+function startClips(list){
+  initAudio();const my=++tok,t0=ac.currentTime+.12,ps=[];
+  list.forEach(c=>{const off=c.over?lat/1000:0;
+    c.v.muted=true;try{c.v.currentTime=off}catch(e){}c.v.play().catch(()=>{});
+    const s=ac.createBufferSource();s.buffer=c.buf;s.connect(c.g);c.src=s;
+    ps.push(new Promise(r=>s.onended=r));
+    s.start(t0,Math.min(off,Math.max(0,c.buf.duration-.05)))});
+  return Promise.all(ps).then(()=>my===tok)}
+function del(i){const c=cells[i];stopAll();if(c.url)URL.revokeObjectURL(c.url);c.url=null;c.has=false;c.buf=null;c.v.removeAttribute('src');c.v.load();c.el.classList.remove('has')}
+
+async function getStream(){
+  if(stream)return stream;
+  const a={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,sampleRate:48000},m=$('#mic').value;
+  if(m)a.deviceId={exact:m};
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:1280,height:720},audio:a});
+  try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audioinput');
+    if(d.length>1&&$('#mic').options.length<2){const s=$('#mic');s.innerHTML='<option value="">Padrão</option>';
+      d.forEach((x,k)=>{const o=document.createElement('option');o.value=x.deviceId;o.textContent=x.label||'Microfone '+(k+1);s.append(o)});$('#micg').style.display='flex'}}catch(e){}
+  return stream}
+$('#mic').onchange=()=>{stream&&stream.getTracks().forEach(t=>t.stop());stream=null};
+$('#lat').oninput=e=>{lat=+e.target.value;$('#lv').textContent=lat+' ms'};
 
 async function startRec(i){
   if(busy||recIdx>=0)return;busy=true;stopAll();initAudio();await ac.resume();
-  try{stream=stream||await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:1280,height:720},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
-  catch(e){const emb=window.self!==window.top;toast(emb?'O navegador bloqueou a câmera porque a página está incorporada em outro site. Hospede o arquivo em um endereço HTTPS próprio.':e.name==='NotAllowedError'?'Permissão negada. Toque no cadeado ao lado do endereço e permita câmera e microfone.':e.name==='NotFoundError'?'Câmera ou microfone não encontrados.':e.name==='NotReadableError'?'Câmera em uso por outro app. Feche-o e tente de novo.':'Erro: '+e.name);busy=false;return}
-  const c=cells[i];if(c.g)c.g.gain.value=0;
-  c.v.muted=true;c.v.srcObject=stream;c.v.play();c.el.classList.add('isrec');
+  try{await getStream()}catch(e){busy=false;toast(window.self!==window.top?'Câmera bloqueada: abra o arquivo direto em um endereço HTTPS próprio.':e.name==='NotAllowedError'?'Permissão negada. Toque no cadeado ao lado do endereço e permita câmera e microfone.':e.name==='NotFoundError'?'Câmera ou microfone não encontrados.':e.name==='NotReadableError'?'Câmera em uso por outro app.':'Erro: '+e.name);return}
+  const c=cells[i];c.v.muted=true;c.v.srcObject=stream;c.v.play();c.el.classList.add('isrec');
   const cd=c.el.querySelector('.cd');cd.style.display='flex';
   for(let n=3;n>0;n--){cd.textContent=n;await new Promise(r=>setTimeout(r,800))}
   cd.style.display='none';
-  const mt=['video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
-  chunks=[];mr=new MediaRecorder(stream,mt?{mimeType:mt}:undefined);
+  const mt=['video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
+  const backing=visible().filter((x,k)=>k!==i&&x.has&&x.buf),over=backing.length>0;
+  chunks=[];mr=new MediaRecorder(stream,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:192000,videoBitsPerSecond:3000000});
   mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  mr.onstop=()=>finish(i,new Blob(chunks,{type:mr.mimeType}));
-  recIdx=i;busy=false;mr.start();playOthers(i);
-  c.el.querySelector('.big').textContent='■';
+  mr.onstop=()=>finish(i,new Blob(chunks,{type:mr.mimeType}),over);
+  recIdx=i;busy=false;mr.start();c.el.querySelector('.big').textContent='■';
+  if(over)startClips(backing);
 }
 function stopRec(){if(mr&&mr.state==='recording')mr.stop();stopAll()}
-function finish(i,blob){
+async function finish(i,blob,over){
   const c=cells[i];if(c.url)URL.revokeObjectURL(c.url);
-  c.url=URL.createObjectURL(blob);c.v.srcObject=null;c.v.muted=false;c.v.src=c.url;c.v.load();
-  route(i);c.has=true;recIdx=-1;
+  c.url=URL.createObjectURL(blob);c.v.srcObject=null;c.v.muted=true;c.v.src=c.url;c.v.load();
+  c.has=true;c.over=over;c.buf=null;recIdx=-1;
   c.el.classList.remove('isrec');c.el.classList.add('has');c.el.querySelector('.big').textContent='●';
-  visible().forEach(x=>{if(x.has&&!x.v.srcObject){x.v.pause();x.v.currentTime=0}});
-  toast('Parte '+(i+1)+' gravada!');
+  toast('Processando áudio…');
+  try{c.buf=await ac.decodeAudioData(await blob.arrayBuffer());
+    const d=c.buf.getChannelData(0);let p=0;for(let k=0;k<d.length;k+=8){const a=Math.abs(d[k]);if(a>p)p=a}
+    c.norm=p>.001&&p<.35?Math.min(6,.7/p):1;setG(c);
+    toast(p<.01?'⚠ Áudio praticamente mudo nesta parte. Verifique o microfone.':'Parte '+(i+1)+' gravada!'+(c.norm>1?' (volume ajustado automaticamente)':''))}
+  catch(e){toast('Não foi possível processar o áudio desta gravação.')}
 }
 
 $('#play').onclick=async()=>{
   if(recIdx>=0||busy)return;
-  if(playing){stopAll();return}
-  const act=visible().filter(c=>c.has);if(!act.length)return toast('Grave algo primeiro.');
-  initAudio();await ac.resume();playing=true;$('#play').textContent='■ Parar';
-  await Promise.all(playOthers(-1));
-  Promise.all(act.map(c=>new Promise(r=>c.v.addEventListener('ended',r,{once:true})))).then(()=>{if(playing)stopAll()});
+  if(playing==='all'){stopAll();return}
+  const act=visible().filter(c=>c.buf);if(!act.length)return toast('Grave algo primeiro.');
+  stopAll();initAudio();await ac.resume();playing='all';ui();
+  startClips(act).then(ok=>ok&&stopAll());
 };
 
 $('#exp').onclick=async()=>{
   if(recIdx>=0||busy)return;
-  const act=visible().filter(c=>c.has);if(!act.length)return toast('Grave algo primeiro.');
-  initAudio();await ac.resume();stopAll();
+  const act=visible().filter(c=>c.buf);if(!act.length)return toast('Grave algo primeiro.');
+  stopAll();initAudio();await ac.resume();
   const [,W,H]=rat,[n,cols,rows]=lay,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const x=cv.getContext('2d'),gap=4,cw=(W-gap*(cols-1))/cols,ch=(H-gap*(rows-1))/rows;let go=true;
   (function draw(){x.fillStyle='#000';x.fillRect(0,0,W,H);
@@ -122,13 +153,11 @@ $('#exp').onclick=async()=>{
     if(go)requestAnimationFrame(draw)})();
   const ms=new MediaStream([...cv.captureStream(30).getVideoTracks(),...exDest.stream.getAudioTracks()]);
   const mt=['video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
-  const out=[],r=new MediaRecorder(ms,mt?{mimeType:mt}:undefined);
+  const out=[],r=new MediaRecorder(ms,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:192000,videoBitsPerSecond:4000000});
   r.ondataavailable=e=>e.data.size&&out.push(e.data);
   r.onstop=()=>{go=false;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(out,{type:r.mimeType}));a.download='acapella.'+(r.mimeType.includes('mp4')?'mp4':'webm');a.click();toast('Vídeo exportado!');stopAll()};
-  toast('Exportando… aguarde o fim do vídeo.');r.start();
-  await Promise.all(playOthers(-1));
-  await Promise.all(act.map(c=>new Promise(res=>c.v.addEventListener('ended',res,{once:true}))));
-  setTimeout(()=>r.stop(),300);
+  toast('Exportando… aguarde o fim do vídeo.');playing='all';ui();r.start();
+  await startClips(act);setTimeout(()=>r.stop(),300);
 };
 
 function render(){
